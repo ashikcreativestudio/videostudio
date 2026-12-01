@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Studio Pro</title><meta name="description" content="Video to slideshow, auto clip cut, AI voice-over and branding studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎞️%3C/text%3E%3C/svg%3E"><style>
+:root{--bg:#f5f6fa;--card:#fff;--line:#e3e6ee;--tx:#14161f;--mut:#6b7285;--ac:#4f46e5;--ac2:#7c3aed;--ok:#16a34a;--inp:#f9fafc;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f16;--card:#161923;--line:#262b3a;--tx:#eef0f6;--mut:#8b93a7;--ac:#6366f1;--ac2:#8b5cf6;--inp:#1c2030;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f16;--card:#161923;--line:#262b3a;--tx:#eef0f6;--mut:#8b93a7;--ac:#6366f1;--ac2:#8b5cf6;--inp:#1c2030;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 20px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-size:22px;color:#fff}
+h1{font-size:20px;margin:0}header p{margin:0;color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.step b{width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:14px}
+.step h2{margin:0;font-size:16px}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--mut);background:var(--inp)}
+.drop:hover,.drop.on{border-color:var(--ac);color:var(--tx)}
+.drop input{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--inp);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut)}
+.chip b{color:var(--tx)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+input[type=number],select,input[type=file].af{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--tx);font-size:15px}
+button.btn{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+button.btn:disabled{opacity:.45;cursor:not-allowed}
+.prog{margin-top:14px;display:none}
+.prog .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.prog .top span:last-child{color:var(--mut)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .15s}
+.count{font-size:34px;font-weight:700;margin:12px 0 0}
+.count small{font-size:14px;color:var(--mut);font-weight:500}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:14px;max-height:260px;overflow-y:auto}
+.thumbs figure{margin:0;position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .n{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;padding:1px 6px;border-radius:6px}
+.thumbs .t{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;padding:1px 6px;border-radius:6px}
+canvas{width:100%;display:block;background:#000;border-radius:12px;margin-top:14px;aspect-ratio:16/9}
+video{width:100%;border-radius:12px;margin-top:14px}
+.hint{font-size:12.5px;color:var(--mut);margin-top:8px}
+.msg{font-size:13.5px;margin-top:10px;color:var(--mut)}.msg.err{color:#e5484d}.msg.ok{color:var(--ok)}
+.thumbs .x{position:absolute;right:4px;top:4px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(220,38,38,.92);color:#fff;font-size:12px;line-height:1;padding:0;cursor:pointer}
+.seg{display:flex;gap:10px;margin-top:8px;align-items:flex-start}.seg b{background:var(--ac);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;margin-top:6px}.seg textarea{flex:1;min-height:56px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--tx);font:inherit;font-size:14px;resize:vertical}#segs{max-height:340px;overflow-y:auto;margin-top:6px}button.ghost{background:var(--inp);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13px;margin-top:8px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.wrap{max-width:1040px}
+header.top{position:sticky;top:0;z-index:30;background:var(--bg);flex-wrap:wrap;padding:10px 0;margin:0 0 16px;border-bottom:1px solid var(--line)}
+header.top nav{margin-left:auto;display:flex;gap:6px;overflow-x:auto;max-width:100%}
+header.top nav a{white-space:nowrap;color:var(--mut);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+header.top nav a:hover{color:var(--tx);border-color:var(--ac)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols>.card{margin-bottom:0}
+input.tx,textarea.tx{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--tx);font:inherit;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--inp);padding:3px}
+.fld{margin-top:12px}.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
+.chk input{width:auto}
+.pills{display:flex;gap:8px;margin-top:8px}.pills .ghost{margin:0;flex:1}
+#cList{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;max-height:220px;overflow:auto;margin-top:10px}
+.clip{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--inp);border:1px solid var(--line);border-radius:8px;font-size:13px}
+.clip input{width:auto}
+.hitem{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;align-items:center}
+.hitem video{width:200px;margin:0;flex:none}.hm{min-width:0}.hm b{display:block;overflow-wrap:anywhere}.hm small{color:var(--mut)}
+.hb{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.hb .ghost{margin:0}
+section.card[id]{scroll-margin-top:84px}
+footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:28px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.cols>.card{margin-bottom:16px}}
+@media(max-width:600px){.hitem{flex-direction:column;align-items:stretch}.hitem video{width:100%}header.top nav{margin-left:0;width:100%}}
+</style></head><body>
+<div class="wrap">
+<header class="top"><div class="logo">🎞️</div><div><h1>Video Studio Pro</h1><p>স্লাইডশো, ক্লিপ কাট, AI ভয়েস ও ব্র্যান্ডিং: সবই ব্রাউজারে</p></div>
+<nav><a href="#studio">স্টুডিও</a><a href="#brand">ব্র্যান্ড</a><a href="#effects">ইফেক্ট</a><a href="#ai">AI ভয়েস</a><a href="#clips">ক্লিপ কাট</a><a href="#history">হিস্টরি</a></nav></header>
+
+<section class="card" id="studio">
+  <div class="step"><b>1</b><h2>ভিডিও ও ফ্রেম সেটিংস</h2></div>
+  <label class="drop" id="drop"><input type="file" id="vid" accept="video/*"><span id="dropT">📁 ভিডিও বেছে নিন বা এখানে ড্রপ করুন</span></label>
+  <div class="chips" id="chips" style="display:none">
+    <span class="chip">⏱ <b id="cDur">–</b></span><span class="chip">📐 <b id="cRes">–</b></span><span class="chip">🖼 আনুমানিক ফ্রেম: <b id="cEst">–</b></span>
+  </div>
+  <div class="grid2">
+    <div><label class="f">প্রতি কত সেকেন্ডে ১টি ফ্রেম</label><input type="number" id="interval" value="3" min="0.5" step="0.5"></div>
+    <div><label class="f">প্রতি স্লাইডের সময় (সেকেন্ড)</label><input type="number" id="slide" value="3" min="0.5" step="0.5"></div>
+  </div>
+  <button class="btn" id="extract" disabled>ফ্রেম বের করুন</button>
+  <div class="prog" id="p1">
+    <div class="top"><span id="p1t">প্রস্তুত হচ্ছে…</span><span id="p1p">0%</span></div>
+    <div class="bar"><i id="p1b"></i></div>
+    <div class="count"><span id="cnt">0</span> <small>/ <span id="tot">0</span> ফ্রেম সংগ্রহ হয়েছে</small></div>
+  </div>
+  <p class="hint" id="delHint" style="display:none">🗑 কোনো ফ্রেম বাদ দিতে থাম্বনেইলের ✕ চাপুন। মুছলে নম্বর নিজে থেকে ঠিক হয়ে যাবে।</p>
+  <div class="thumbs" id="thumbs"></div>
+</section>
+
+<section class="card">
+  <div class="step"><b>2</b><h2>ভয়েস ওভার</h2></div>
+  <select id="vmode">
+    <option value="none">ভয়েস ছাড়া</option>
+    <option value="file">অডিও ফাইল আপলোড (স্লাইডের সময় অটো ঠিক হবে)</option>
+    <option value="auto">🤖 অটো: ভিডিওর অডিও বিশ্লেষণ করে যেকোনো ভাষায় ভয়েস ওভার</option>
+    <option value="mic">মাইক্রোফোনে লাইভ রেকর্ড</option>
+  </select>
+  <input type="file" id="audio" class="af" accept="audio/*" style="display:none;margin-top:10px">
+  <div id="autoBox" style="display:none;margin-top:14px">
+    <div class="grid2">
+      <div><label class="f">স্পিচ রিকগনিশন মডেল</label><select id="wm"><option value="Xenova/whisper-tiny">Tiny (দ্রুত, ~40MB)</option><option value="Xenova/whisper-base" selected>Base (ভালো, ~80MB)</option><option value="Xenova/whisper-small">Small (সেরা, ~250MB)</option></select></div>
+      <div><label class="f">ভয়েস ওভারের ভাষা</label><select id="tl"><option value="orig">মূল ভাষাতেই (অনুবাদ ছাড়া)</option><option value="bn-BD" selected>বাংলা</option><option value="en-US">English</option><option value="hi-IN">हिन्दी</option><option value="ur-PK">اردو</option><option value="ar-SA">العربية</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="pt-BR">Português</option><option value="it-IT">Italiano</option><option value="ru-RU">Русский</option><option value="tr-TR">Türkçe</option><option value="id-ID">Indonesia</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="zh-CN">中文</option></select></div>
+    </div>
+    <label class="f" style="margin-top:10px">ভয়েস (আপনার ডিভাইসের)</label><select id="voiceSel"></select>
+    <button class="btn" id="analyze" disabled>🎧 অডিও বিশ্লেষণ ও অনুবাদ করুন</button>
+    <div class="prog" id="p3"><div class="top"><span id="p3t">…</span><span id="p3p"></span></div><div class="bar"><i id="p3b"></i></div></div>
+    <div id="segs"></div>
+    <p class="hint" id="autoHint"></p>
+    <p class="hint">অটো মোডের ধাপ: ১) ফ্রেম বের করুন → ২) অডিও বিশ্লেষণ করুন → ৩) প্রতি স্লাইডের টেক্সট দরকারে ঠিক করুন → ৪) ভিডিও তৈরি করুন। রেকর্ডিংয়ের সময় ব্রাউজার “এই ট্যাব শেয়ার” চাইবে, <b>Share tab audio</b> অন রাখুন। প্রথমবার মডেল ডাউনলোডে ইন্টারনেট লাগে। ফিচারটি GitHub Pages (HTTPS) বা localhost-এ কাজ করে।</p>
+    
+  </div>
+  <p class="hint">ফাইল আপলোড বা মাইক মোডে ভয়েস নিজে দিতে হয়। অটো মোডে ভিডিওর কথা শনাক্ত হয়ে নির্বাচিত ভাষায় ভয়েস তৈরি হয়। মাইক ব্লক হলে ব্রাউজারের সাইট সেটিংসে মাইকের অনুমতি দিন।</p>
+</section>
+
+<section class="card">
+  <div class="step"><b>3</b><h2>ভিডিও তৈরি ও প্রিভিউ</h2></div>
+  <div class="grid2">
+    <div><label class="f">স্লাইড ট্রানজিশন</label><select id="trans"><option value="rand" selected>🎲 বিভিন্ন (অটো মিক্স)</option><option value="fade">ফেড / ডিজলভ</option><option value="sl">স্লাইড বামে</option><option value="sr">স্লাইড ডানে</option><option value="su">স্লাইড উপরে</option><option value="zoom">জুম ইন</option><option value="wipe">ওয়াইপ</option><option value="none">কোনো ট্রানজিশন নয়</option></select></div>
+    <div><label class="f">ছবির অ্যানিমেশন</label><select id="anim"><option value="rand" selected>🎲 বিভিন্ন (অটো মিক্স)</option><option value="zin">ধীরে জুম ইন</option><option value="zout">ধীরে জুম আউট</option><option value="panl">প্যান বামে</option><option value="panr">প্যান ডানে</option><option value="panu">প্যান উপরে</option><option value="pand">প্যান নিচে</option><option value="none">স্থির ছবি</option></select></div>
+  </div>
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <button class="ghost" id="prev" type="button" style="width:100%">▶ অ্যানিমেশন প্রিভিউ (রেকর্ড ছাড়া)</button>
+  <button class="btn" id="make" disabled>স্লাইডশো ভিডিও তৈরি করুন</button>
+  <div class="prog" id="p2">
+    <div class="top"><span id="p2t">রেকর্ড হচ্ছে…</span><span id="p2p">0%</span></div>
+    <div class="bar"><i id="p2b"></i></div>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div id="result"></div>
+</section>
+
+<div class="cols">
+<section class="card" id="brand"><div class="step"><b>🏷</b><h2>চ্যানেল ব্র্যান্ডিং ও লোয়ার থার্ড</h2></div>
+ <label class="f">চ্যানেলের নাম</label><input class="tx" id="chName" placeholder="যেমন: Dark America">
+ <div class="fld"><label class="f">ট্যাগলাইন / উপাধি</label><input class="tx" id="chTag" placeholder="যেমন: Subscribe for more"></div>
+ <div class="grid2 fld"><div><label class="f">লোগো (PNG/JPG)</label><input type="file" id="chLogo" class="af" accept="image/*"></div><div><label class="f">থিম রং</label><input type="color" id="chColor" value="#6366f1"></div></div>
+ <div class="grid2 fld"><div><label class="f">কত সেকেন্ড পরে আসবে</label><input type="number" id="ltDelay" value="1" min="0" step="0.5"></div><div><label class="f">কতক্ষণ দেখাবে (০ = সবসময়)</label><input type="number" id="ltDur" value="6" min="0" step="0.5"></div></div>
+ <label class="chk"><input type="checkbox" id="wmOn"> কোণায় লোগো ওয়াটারমার্ক স্থায়ীভাবে রাখুন</label></section>
+<section class="card" id="effects"><div class="step"><b>🎨</b><h2>ফিল্টার, মিউজিক ও সেভ</h2></div>
+ <label class="f">ভিডিও ফিল্টার</label><select id="fx"><option value="none">কোনো ফিল্টার নয়</option><option value="gray">ব্ল্যাক অ্যান্ড হোয়াইট</option><option value="bw">হাই-কন্ট্রাস্ট B&amp;W</option><option value="sepia">সেপিয়া</option><option value="vintage">ভিন্টেজ</option><option value="cool">কুল ব্লু</option><option value="warm">ওয়ার্ম</option><option value="vivid">ভিভিড</option><option value="cine">সিনেমাটিক</option><option value="dream">ড্রিমি</option></select>
+ <div class="fld"><label class="f">ব্যাকগ্রাউন্ড মিউজিক</label><input type="file" id="bgm" class="af" accept="audio/*"></div>
+ <div class="fld"><label class="f">মিউজিক ভলিউম: <span id="bvolT">25%</span></label><input type="range" id="bvol" min="0" max="100" value="25"></div>
+ <div class="fld"><label class="f">ভিডিওর মূল অডিও ভলিউম (ক্লিপ মোড): <span id="vvolT">100%</span></label><input type="range" id="vvol" min="0" max="100" value="100"></div>
+ <label class="chk"><input type="checkbox" id="autoDL" checked> রেন্ডার শেষে অটো ডাউনলোড করুন</label>
+ <p class="hint">মিউজিক ফাইল সব মোডে ভয়েসের সাথে মিক্স হয়। ফিল্টার Chrome/Edge/Firefox-এ ভালো কাজ করে।</p></section>
+</div>
+<section class="card" id="ai" style="margin-top:16px"><div class="step"><b>✨</b><h2>Gemini AI ভয়েস ওভার (স্ক্রিপ্ট থেকে)</h2></div>
+ <div class="grid2"><div><label class="f">Google AI Studio API key</label><input class="tx" id="gKey" type="password" placeholder="AIza…" autocomplete="off"></div>
+ <div><label class="f">মডেল</label><select id="gModel"><option value="gemini-2.5-flash-preview-tts">Gemini 2.5 Flash TTS</option><option value="gemini-2.5-pro-preview-tts">Gemini 2.5 Pro TTS</option></select></div></div>
+ <div class="grid2 fld"><div><label class="f">ভয়েস</label><select id="gVoice"><option>Kore</option><option>Puck</option><option>Charon</option><option>Fenrir</option><option>Aoede</option><option>Zephyr</option><option>Leda</option><option>Orus</option></select></div>
+ <div><label class="f">স্টাইল (ঐচ্ছিক)</label><input class="tx" id="gStyle" placeholder="যেমন: Say calmly and clearly"></div></div>
+ <div class="fld"><label class="f">স্ক্রিপ্ট (বাংলা, English বা যেকোনো ভাষা)</label><textarea class="tx" id="gText" rows="5" placeholder="এখানে স্ক্রিপ্ট লিখুন…"></textarea></div>
+ <div class="grid2"><button class="btn" id="gGen" type="button">ভয়েস তৈরি করুন</button><button class="btn" id="gFromSegs" type="button" style="background:var(--inp);color:var(--tx);border:1px solid var(--line)">অটো মোডের টেক্সট নিন</button></div>
+ <audio id="gPrev" controls style="display:none;width:100%;margin-top:12px"></audio><div class="msg" id="gMsg"></div>
+ <p class="hint">key শুধু আপনার ব্রাউজারে থাকে, কোথাও আপলোড হয় না। ফ্রি টিয়ারে প্রতি মিনিট/দিনে সীমা আছে।</p></section>
+<section class="card" id="clips"><div class="step"><b>✂️</b><h2>অটো ক্লিপ কাট</h2></div>
+ <input type="file" id="cvid" class="af" accept="video/*">
+ <div class="fld"><label class="f">প্রতি কত সেকেন্ড পরপর কাটবে</label><input type="number" id="clen" value="3" min="1" step="0.5"><div class="pills"><button class="ghost" type="button" data-len="3">৩ সেকেন্ড</button><button class="ghost" type="button" data-len="5">৫ সেকেন্ড</button></div></div>
+ <label class="chk"><input type="checkbox" id="cShuf"> ক্লিপের ক্রম এলোমেলো করুন</label>
+ <div class="hint" id="cCnt">ভিডিও বেছে নিন</div><div id="cList"></div>
+ <p class="hint">অপ্রয়োজনীয় ক্লিপের টিক তুলে দিলে তা বাদ যাবে। ট্রানজিশন, ফিল্টার, মিউজিক ও লোয়ার থার্ড ওপরের সেটিং অনুযায়ী যুক্ত হবে।</p>
+ <button class="btn" id="cRender" type="button">ক্লিপ কাট ভিডিও রেন্ডার করুন</button>
+ <div class="prog" id="cp"><div class="top"><span id="cpt"></span><span id="cpp">0%</span></div><div class="bar"><i id="cpb"></i></div></div></section>
+<section class="card" id="history"><div class="step"><b>🗂</b><h2>হিস্টরি (এই ব্রাউজারে সেভ থাকে)</h2></div><div id="hist"></div><button class="ghost" id="histClear" type="button">সব মুছে ফেলুন</button></section>
+<footer>Video Studio Pro: সব প্রসেসিং আপনার ব্রাউজারে হয়।</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const W=1280,H=720,cv=$('cv'),ctx=cv.getContext('2d');
+let frames=[],vdur=0;
+const fmt=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const msg=(t,c='')=>{$('msg').textContent=t;$('msg').className='msg '+c};
+function drawFrame(src){
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const s=Math.min(W/src.width,H/src.height);
+  ctx.drawImage(src,(W-src.width*s)/2,(H-src.height*s)/2,src.width*s,src.height*s);
+}
+function est(){const i=parseFloat($('interval').value)||3;if(vdur)$('cEst').textContent=Math.min(Math.ceil(vdur/i),300)+(vdur/i>300?' (সর্বোচ্চ ৩০০)':'')}
+$('interval').oninput=est;
+$('vmode').onchange=e=>{$('audio').style.display=e.target.value==='file'?'block':'none';$('autoBox').style.display=e.target.value==='auto'?'block':'none';if(e.target.value==='auto')loadVoices()};
+
+async function loadMeta(f){
+  const v=document.createElement('video');v.preload='metadata';v.src=URL.createObjectURL(f);
+  await new Promise((ok,er)=>{v.onloadedmetadata=ok;v.onerror=er});
+  vdur=v.duration;$('cDur').textContent=fmt(vdur);$('cRes').textContent=v.videoWidth+'×'+v.videoHeight;
+  $('chips').style.display='flex';$('dropT').textContent='✅ '+f.name;est();$('extract').disabled=false;
+  URL.revokeObjectURL(v.src);
+}
+$('vid').onchange=e=>{const f=e.target.files[0];if(f)loadMeta(f).catch(()=>msg('ভিডিওটি পড়া যায়নি','err'))};
+const dz=$('drop');
+['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){$('vid').files=e.dataTransfer.files;loadMeta(f)}});
+
+/* ভিডিওর সময় সরানো: seeked ইভেন্ট না এলেও (একই সময়ে seek হলে) আটকে থাকবে না */
+const seekTo=(v,t)=>new Promise(res=>{
+  let done=false;
+  const fin=()=>{if(done)return;done=true;v.removeEventListener('seeked',fin);clearTimeout(to);res()};
+  const to=setTimeout(fin,4000);
+  v.addEventListener('seeked',fin);v.currentTime=t;
+});
+
+$('extract').onclick=async()=>{
+  const f=$('vid').files[0];if(!f)return;
+  $('extract').disabled=true;$('make').disabled=true;$('analyze').disabled=true;msg('');
+  frames.forEach(b=>b.close&&b.close());
+  frames=[];frameTimes=[];$('thumbs').innerHTML='';$('segs').innerHTML='';$('result').innerHTML='';$('delHint').style.display='block';
+  const v=document.createElement('video');v.muted=true;v.preload='auto';v.src=URL.createObjectURL(f);
+  try{
+    await new Promise((ok,er)=>{v.onloadedmetadata=ok;v.onerror=()=>er(new Error('ভিডিওটি পড়া যায়নি, অন্য ফরম্যাট (MP4/WebM) চেষ্টা করুন'))});
+    const step=parseFloat($('interval').value)||3;
+    const total=Math.min(Math.ceil(v.duration/step),300);lastStep=step;
+    $('tot').textContent=total;$('cnt').textContent=0;$('p1').style.display='block';
+    /* ক্যানভাস ১২৮০×৭২০, তাই ফ্রেম এর চেয়ে বড় রাখলে শুধু মেমরি নষ্ট হয় (বড় ভিডিওতে ব্রাউজার ক্র্যাশ করত) */
+    const sc=Math.min(1,W/v.videoWidth,H/v.videoHeight);
+    const tmp=document.createElement('canvas');
+    tmp.width=Math.max(1,Math.round(v.videoWidth*sc));tmp.height=Math.max(1,Math.round(v.videoHeight*sc));
+    const tc=tmp.getContext('2d');
+    for(let i=0;i<total;i++){
+      const t=Math.min(i*step,Math.max(0,v.duration-0.05));
+      $('p1t').textContent='ফ্রেম '+(i+1)+' বের হচ্ছে… ('+fmt(t)+')';
+      await seekTo(v,t);
+      tc.drawImage(v,0,0,tmp.width,tmp.height);
+      frames.push(await createImageBitmap(tmp));frameTimes.push(t);
+      drawFrame(tmp);
+      const th=document.createElement('canvas');th.width=208;th.height=117;
+      const s=Math.min(208/tmp.width,117/tmp.height),g=th.getContext('2d');
+      g.fillStyle='#000';g.fillRect(0,0,208,117);
+      g.drawImage(tmp,(208-tmp.width*s)/2,(117-tmp.height*s)/2,tmp.width*s,tmp.height*s);
+      const fig=document.createElement('figure');
+      fig.innerHTML='<img alt=""><span class="n">#'+(i+1)+'</span><span class="t">'+fmt(t)+'</span><button type="button" class="x" aria-label="মুছুন">✕</button>';
+      fig.querySelector('img').src=th.toDataURL('image/jpeg',.6);
+      $('thumbs').appendChild(fig);fig.scrollIntoView({block:'nearest'});
+      const pct=Math.round((i+1)/total*100);
+      $('cnt').textContent=i+1;$('p1b').style.width=pct+'%';$('p1p').textContent=pct+'%';
+    }
+    $('p1t').textContent='✅ সম্পন্ন: মোট '+frames.length+'টি ফ্রেম পাওয়া গেছে';
+    msg(frames.length+'টি ফ্রেম প্রস্তুত। এখন ভয়েস বেছে ভিডিও তৈরি করুন।','ok');
+    $('analyze').disabled=false;$('make').disabled=false;
+  }catch(e){
+    $('p1t').textContent='❌ ফ্রেম বের করা ব্যর্থ';
+    msg('ত্রুটি: '+(e.message||e),'err');
+    if(frames.length){$('analyze').disabled=false;$('make').disabled=false}
+  }
+  URL.revokeObjectURL(v.src);
+  $('extract').disabled=false;
+};
+
+$('make').onclick=async()=>{
+  if(!frames.length)return;
+  if(prevOn)return msg('প্রিভিউ চলছে, শেষ হলে আবার চাপুন','err');
+  $('make').disabled=true;$('result').innerHTML='';msg('');
+  if($('vmode').value==='auto'){try{await makeAuto()}catch(e){msg('ত্রুটি: '+(e.message||e),'err')}$('make').disabled=false;return}
+  try{
+    const mode=$('vmode').value;
+    let slide=parseFloat($('slide').value)||3,total,actx,dest,srcNode,mic;
+    const stream=cv.captureStream(25);
+    if(mode==='file'){
+      const af=$('audio').files[0];if(!af)throw new Error('অডিও ফাইল বেছে নিন');
+      actx=new AudioContext();dest=actx.createMediaStreamDestination();
+      const buf=await actx.decodeAudioData(await af.arrayBuffer());
+      srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.connect(dest);
+      total=buf.duration;slide=total/frames.length;
+      dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+    }else if(mode==='mic'){
+      mic=await navigator.mediaDevices.getUserMedia({audio:true});
+      mic.getAudioTracks().forEach(t=>stream.addTrack(t));total=slide*frames.length;
+    }else total=slide*frames.length;
+    const types=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm'];
+    const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+    const rec=new MediaRecorder(stream,mime?{mimeType:mime}:{});
+    const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    const done=new Promise(r=>rec.onstop=r);
+    $('p2').style.display='block';
+    if(mode==='mic'){for(let c=3;c>0;c--){$('p2t').textContent='মাইকে বলার জন্য প্রস্তুত হন… '+c;await new Promise(r=>setTimeout(r,1000))}}
+    rec.start(500);if(srcNode)srcNode.start();
+    const t0=performance.now();
+    await new Promise(res=>{(function loop(){
+      const el=(performance.now()-t0)/1000;
+      const i=Math.min(Math.floor(el/slide),frames.length-1);
+      {const loc=el-i*slide,tw=Math.min(trMs()/1000,slide*0.4);compose(i,Math.min(1,loc/slide),(i<frames.length-1&&tw>0&&loc>slide-tw)?(loc-(slide-tw))/tw:0)}
+      const pct=Math.min(100,Math.round(el/total*100));
+      $('p2t').textContent='রেকর্ড হচ্ছে: স্লাইড '+(i+1)+'/'+frames.length+' (ট্যাব খোলা রাখুন)';
+      $('p2b').style.width=pct+'%';$('p2p').textContent=pct+'%';
+      if(el>=total)return res();requestAnimationFrame(loop);
+    })()});
+    rec.stop();await done;
+    if(mic)mic.getTracks().forEach(t=>t.stop());if(actx)actx.close();
+    const ext=mime.includes('mp4')?'mp4':'webm';
+    const url=URL.createObjectURL(new Blob(chunks,{type:mime||'video/webm'}));
+    $('result').innerHTML='<video controls src="'+url+'"></video><a href="'+url+'" download="slideshow.'+ext+'"><button type="button" class="btn">⬇️ ডাউনলোড ('+ext.toUpperCase()+')</button></a>';
+    $('p2t').textContent='✅ ভিডিও তৈরি হয়েছে';msg('প্রিভিউ দেখে ডাউনলোড করুন।','ok');
+  }catch(e){msg('ত্রুটি: '+(e.message||e),'err')}
+  $('make').disabled=false;
+};
+
+/* ===== ট্রানজিশন ও ছবির অ্যানিমেশন ===== */
+const ANIMS=['zin','panl','zout','panu','panr','pand'],TRS=['fade','sl','zoom','wipe','su','sr'];
+const pick=(arr,i,m)=>m==='rand'?arr[(i*5+2)%arr.length]:m;
+const trMs=()=>$('trans').value==='none'?0:700;
+function anim(src,p,k){
+  const s=Math.min(W/src.width,H/src.height),bw=src.width*s,bh=src.height*s;
+  let z=1,dx=0,dy=0;
+  if(k==='zin')z=1+.14*p;else if(k==='zout')z=1.14-.14*p;
+  else if(k!=='none'){z=1.12;const m=.05;
+    if(k==='panl')dx=W*m*(1-2*p);else if(k==='panr')dx=W*m*(2*p-1);
+    else if(k==='panu')dy=H*m*(1-2*p);else if(k==='pand')dy=H*m*(2*p-1)}
+  ctx.save();ctx.translate(W/2+dx,H/2+dy);ctx.scale(z,z);ctx.drawImage(src,-bw/2,-bh/2,bw,bh);ctx.restore();
+}
+function compose(i,p,tp){
+  const am=$('anim').value,tm=$('trans').value;
+  const ka=am==='none'?'none':pick(ANIMS,i,am);
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  if(tp<=0||i>=frames.length-1||tm==='none'){anim(frames[i],p,ka);return}
+  const kt=pick(TRS,i,tm),e=tp<.5?2*tp*tp:1-Math.pow(-2*tp+2,2)/2;
+  const kb=am==='none'?'none':pick(ANIMS,i+1,am),A=frames[i],B=frames[i+1];
+  if(kt==='fade'){anim(A,1,ka);ctx.globalAlpha=e;anim(B,0,kb);ctx.globalAlpha=1}
+  else if(kt==='sl'||kt==='sr'){const d=kt==='sl'?-1:1;
+    ctx.save();ctx.translate(d*W*e,0);anim(A,1,ka);ctx.restore();
+    ctx.save();ctx.translate(-d*W*(1-e),0);anim(B,0,kb);ctx.restore()}
+  else if(kt==='su'){ctx.save();ctx.translate(0,-H*e);anim(A,1,ka);ctx.restore();
+    ctx.save();ctx.translate(0,H*(1-e));anim(B,0,kb);ctx.restore()}
+  else if(kt==='zoom'){anim(A,1,ka);ctx.globalAlpha=e;ctx.save();ctx.translate(W/2,H/2);
+    const z=1.4-.4*e;ctx.scale(z,z);ctx.translate(-W/2,-H/2);anim(B,0,kb);ctx.restore();ctx.globalAlpha=1}
+  else{anim(A,1,ka);ctx.save();ctx.beginPath();ctx.rect(0,0,W*e,H);ctx.clip();anim(B,0,kb);ctx.restore()}
+}
+async function doTrans(i,st){
+  const ms=trMs();if(!ms||i>=frames.length-1)return;
+  const t0=performance.now();
+  while(performance.now()-t0<ms){st.tp=Math.min(.999,(performance.now()-t0)/ms);await sleep(16)}
+  st.tp=0;
+}
+let prevOn=false;
+$('prev').onclick=async()=>{
+  if(!frames.length||prevOn||$('make').disabled)return;prevOn=true;
+  const sl=(parseFloat($('slide').value)||3)*1000;
+  for(let i=0;i<frames.length;i++){
+    const t0=performance.now();
+    while(true){
+      const el=performance.now()-t0;if(el>=sl)break;
+      const tw=Math.min(trMs(),sl*.4);
+      compose(i,el/sl,(i<frames.length-1&&tw>0&&el>sl-tw)?(el-(sl-tw))/tw:0);
+      await sleep(16);
+    }
+  }
+  compose(frames.length-1,1,0);prevOn=false;
+};
+
+/* ===== অটো ভয়েস ওভার ===== */
+let lastStep=3;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const setP3=(t,p)=>{$('p3').style.display='block';$('p3t').textContent=t;if(p!=null){$('p3b').style.width=p+'%';$('p3p').textContent=p+'%'}};
+function loadVoices(){
+  if(!('speechSynthesis' in window)){$('autoHint').textContent='এই ব্রাউজারে ভয়েস (Text-to-speech) সাপোর্ট নেই, Chrome বা Edge ব্যবহার করুন।';return}
+  const tl=$('tl').value,all=speechSynthesis.getVoices(),p=tl==='orig'?'':tl.split('-')[0].toLowerCase();
+  const l=all.filter(v=>!p||v.lang.toLowerCase().replace('_','-').startsWith(p));
+  const keep=$('voiceSel').value;
+  $('voiceSel').innerHTML='';
+  (l.length?l:all).forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+' ('+v.lang+')';$('voiceSel').appendChild(o)});
+  if(keep&&[...$('voiceSel').options].some(o=>o.value===keep))$('voiceSel').value=keep;
+  $('autoHint').textContent=(!l.length&&p)?'এই ভাষার কোনো ভয়েস আপনার ডিভাইসে নেই, তাই অন্য ভয়েস দেখানো হচ্ছে। ডিভাইসের Text-to-speech সেটিংসে ভাষাটি যোগ করুন।':'';
+}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=loadVoices}
+$('tl').onchange=loadVoices;
+
+async function getAudio16k(file){
+  const ac=new (window.AudioContext||window.webkitAudioContext)();
+  const dec=await ac.decodeAudioData(await file.arrayBuffer());ac.close();
+  const oc=new OfflineAudioContext(1,Math.ceil(dec.duration*16000),16000);
+  const s=oc.createBufferSource();s.buffer=dec;s.connect(oc.destination);s.start();
+  return (await oc.startRendering()).getChannelData(0);
+}
+async function translate(text,to){
+  const lang=to==='zh-CN'?'zh-CN':to.split('-')[0];
+  const parts=text.match(/[^.!?।]+[.!?।]*\s*/g)||[text],pieces=[];let cur='';
+  for(const s of parts){if((cur+s).length>450){pieces.push(cur);cur=s}else cur+=s}
+  if(cur)pieces.push(cur);
+  let out='';
+  for(const q of pieces){
+    try{
+      const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair=Autodetect|'+lang);
+      const j=await r.json();
+      out+=(j.responseStatus==200&&j.responseData.translatedText)?j.responseData.translatedText+' ':q+' ';
+    }catch(e){throw new Error('অনুবাদ সার্ভিসে যুক্ত হওয়া যায়নি (ইন্টারনেট/ব্লক)')}
+  }
+  return out.trim();
+}
+$('analyze').onclick=async()=>{
+  const f=$('vid').files[0];
+  if(!f||!frames.length)return msg('আগে ফ্রেম বের করুন','err');
+  $('analyze').disabled=true;msg('');$('segs').innerHTML='';
+  try{
+    setP3('ভিডিও থেকে অডিও আলাদা হচ্ছে…',null);
+    const audio=await getAudio16k(f);
+    setP3('স্পিচ মডেল লোড হচ্ছে…',0);
+    const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.3.3');
+    const asr=await pipeline('automatic-speech-recognition',$('wm').value,{progress_callback:d=>{if(d.status==='progress')setP3('মডেল ডাউনলোড: '+String(d.file).split('/').pop(),Math.round(d.progress))}});
+    setP3('কথা শনাক্ত হচ্ছে… (ভিডিও বড় হলে সময় লাগবে)',null);
+    const out=await asr(audio,{return_timestamps:true,chunk_length_s:30,stride_length_s:5});
+    const n=frames.length,texts=Array(n).fill('');
+    (out.chunks||[{timestamp:[0],text:out.text}]).forEach(c=>{
+      const ct=c.timestamp[0]||0;let i=0;for(let k=0;k<n;k++){if(frameTimes[k]<=ct+0.001)i=k}
+      texts[i]=(texts[i]+' '+c.text).trim();
+    });
+    if(!texts.some(Boolean))throw new Error('ভিডিওতে কোনো কথা শনাক্ত হয়নি');
+    const to=$('tl').value;
+    if(to!=='orig'){
+      for(let i=0;i<n;i++){
+        setP3('অনুবাদ হচ্ছে… স্লাইড '+(i+1)+'/'+n,Math.round(i/n*100));
+        if(texts[i])texts[i]=await translate(texts[i],to);
+      }
+    }
+    texts.forEach((t,i)=>{
+      const d=document.createElement('div');d.className='seg';
+      const b=document.createElement('b');b.textContent='#'+(i+1);
+      const ta=document.createElement('textarea');ta.value=t;ta.placeholder='(এই স্লাইডে কোনো কথা নেই)';
+      d.appendChild(b);d.appendChild(ta);$('segs').appendChild(d);
+    });
+    setP3('✅ বিশ্লেষণ সম্পন্ন: টেক্সট দরকারে ঠিক করে ভিডিও তৈরি করুন',100);
+    loadVoices();
+  }catch(e){
+    setP3('❌ ব্যর্থ',null);
+    msg('ত্রুটি: '+(e.message||e)+' (ইন্টারনেট সংযোগ দেখুন; মডেল প্রথমবার Hugging Face থেকে নামে, অ্যাড-ব্লকার/ফায়ারওয়াল থাকলে বন্ধ করে আবার চেষ্টা করুন)','err');
+  }
+  $('analyze').disabled=false;
+};
+
+async function makeAuto(){
+  const texts=[...document.querySelectorAll('#segs textarea')].map(t=>t.value.trim());
+  if(texts.length!==frames.length)throw new Error('আগে “অডিও বিশ্লেষণ ও অনুবাদ করুন” চালান');
+  if(!('speechSynthesis' in window))throw new Error('এই ব্রাউজারে ভয়েস সাপোর্ট নেই, Chrome বা Edge ব্যবহার করুন');
+  const voice=speechSynthesis.getVoices().find(v=>v.voiceURI===$('voiceSel').value);
+  if(!voice)throw new Error('একটি ভয়েস বেছে নিন');
+  speechSynthesis.cancel();
+  let cap;
+  try{cap=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true,preferCurrentTab:true})}
+  catch(e){throw new Error('অনুমতি দিন: এই ট্যাব বেছে “Share tab audio” অন রাখুন')}
+  const at=cap.getAudioTracks();
+  cap.getVideoTracks().forEach(t=>t.stop());
+  if(!at.length)throw new Error('ট্যাব অডিও শেয়ার হয়নি, আবার চেষ্টা করুন');
+  const stream=cv.captureStream(25);stream.addTrack(at[0]);
+  const types=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm'];
+  const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+  const rec=new MediaRecorder(stream,mime?{mimeType:mime}:{});
+  const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  const done=new Promise(r=>rec.onstop=r);
+  const minT=(parseFloat($('slide').value)||3)*1000;
+  const st={i:0,t0:performance.now(),est:3000,tp:0};window._st=st;
+  compose(0,0,0);
+  const iv=setInterval(()=>compose(st.i,Math.min(1,(performance.now()-st.t0)/st.est),st.tp),40);
+  $('p2').style.display='block';
+  rec.start(500);
+  try{
+    for(let i=0;i<frames.length;i++){
+      st.i=i;st.t0=performance.now();st.est=Math.max(minT,(texts[i]||'').length*65);st.tp=0;
+      const pct=Math.round(i/frames.length*100);
+      $('p2t').textContent='ভয়েস ওভার: স্লাইড '+(i+1)+'/'+frames.length+' (ট্যাব খোলা রাখুন)';
+      $('p2b').style.width=pct+'%';$('p2p').textContent=pct+'%';
+      const t0=performance.now();
+      if(texts[i])await new Promise(res=>{
+        const u=new SpeechSynthesisUtterance(texts[i]);u.voice=voice;u.lang=voice.lang;
+        let fin=false;
+        const done=()=>{if(fin)return;fin=true;clearTimeout(wd);res()};
+        /* কিছু ভয়েসে (বিশেষ করে অনলাইন ভয়েসে) onend আসে না, তখন পুরো রেন্ডার আটকে যেত */
+        const wd=setTimeout(()=>{speechSynthesis.cancel();done()},Math.max(10000,texts[i].length*180));
+        u.onend=u.onerror=done;speechSynthesis.speak(u);
+      });
+      await sleep(Math.max(300,minT-(performance.now()-t0)));
+      st.t0=performance.now()-st.est;
+      await doTrans(i,st);
+    }
+  }finally{
+    clearInterval(iv);speechSynthesis.cancel();
+  }
+  await sleep(500);rec.stop();await done;
+  at.forEach(t=>t.stop());
+  $('p2b').style.width='100%';$('p2p').textContent='100%';
+  const ext=mime.includes('mp4')?'mp4':'webm';
+  const url=URL.createObjectURL(new Blob(chunks,{type:mime||'video/webm'}));
+  $('result').innerHTML='<video controls src="'+url+'"></video><a href="'+url+'" download="slideshow.'+ext+'"><button type="button" class="btn">⬇️ ডাউনলোড ('+ext.toUpperCase()+')</button></a>';
+  $('p2t').textContent='✅ ভিডিও তৈরি হয়েছে';msg('প্রিভিউ দেখে ডাউনলোড করুন।','ok');
+}
+
+/* ===== ফ্রেম মুছে ফেলা ===== */
+let frameTimes=[];
+function renum(){
+  [...$('thumbs').children].forEach((f,k)=>f.querySelector('.n').textContent='#'+(k+1));
+  [...$('segs').children].forEach((d,k)=>d.querySelector('b').textContent='#'+(k+1));
+}
+function delFrame(idx){
+  if(idx<0||idx>=frames.length)return;
+  const ss=[...$('segs').children];
+  if(ss.length===frames.length){
+    const ta=ss[idx].querySelector('textarea'),tg=ss[idx-1]||ss[idx+1];
+    if(tg&&ta.value.trim()){
+      const t2=tg.querySelector('textarea');
+      t2.value=idx>0?(t2.value+' '+ta.value).trim():(ta.value+' '+t2.value).trim();
+    }
+    ss[idx].remove();
+  }
+  if(frames[idx].close)frames[idx].close();
+  frames.splice(idx,1);frameTimes.splice(idx,1);
+  $('thumbs').children[idx].remove();
+  renum();
+  $('cnt').textContent=frames.length;$('tot').textContent=frames.length;
+  $('p1t').textContent='🗑 ফ্রেম #'+(idx+1)+' মুছে ফেলা হয়েছে';
+  if(frames.length){
+    compose(Math.min(idx,frames.length-1),0,0);
+    msg('বর্তমানে মোট '+frames.length+'টি ফ্রেম আছে।','ok');
+  }else{
+    ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+    $('make').disabled=true;$('analyze').disabled=true;
+    msg('সব ফ্রেম মুছে গেছে। আবার “ফ্রেম বের করুন” চাপুন।','err');
+  }
+}
+$('thumbs').addEventListener('click',e=>{
+  const b=e.target.closest('.x');
+  if(!b||$('make').disabled||$('analyze').disabled||prevOn)return;
+  delFrame([...$('thumbs').children].indexOf(b.parentElement));
+});
+</script>
+<script>
+(()=>{
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
+const ease=t=>1-Math.pow(1-t,3);
+const stamp=()=>new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+['chName','chTag','chColor','gKey','gVoice','gModel','gStyle'].forEach(id=>{const v=LS('vs_'+id);if(v){$(id).value=v;if($(id).tagName==='SELECT'&&$(id).selectedIndex<0)$(id).selectedIndex=0}$(id).addEventListener('input',()=>LS('vs_'+id,$(id).value))});
+
+/* ---------- ব্র্যান্ডিং: লোগো + লোয়ার থার্ড ---------- */
+let logo=null,ovStart=performance.now();
+const setLogo=s=>{const i=new Image();i.onload=()=>logo=i;i.src=s};
+if(LS('vs_logo'))setLogo(LS('vs_logo'));
+$('chLogo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setLogo(r.result);LS('vs_logo',r.result)};r.readAsDataURL(f)};
+const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)};
+function drawOverlay(){
+  const name=$('chName').value.trim(),tag=$('chTag').value.trim(),ac=$('chColor').value;
+  const el=(performance.now()-ovStart)/1000,delay=+$('ltDelay').value||0,dur=+$('ltDur').value||0;
+  ctx.save();ctx.filter='none';
+  if($('wmOn').checked&&logo){ctx.globalAlpha=.9;ctx.drawImage(logo,W-136,40,96,96*logo.height/logo.width);ctx.globalAlpha=1}
+  if(name||tag||logo){
+    const t=el-delay;let p=t<0?0:Math.min(1,t/.6);
+    if(dur>0&&t>dur)p=Math.max(0,1-(t-dur)/.6);
+    if(p>0){
+      const e=ease(p),hh=108,ls=logo?hh-28:0,F='"Noto Sans Bengali",system-ui,sans-serif';
+      ctx.font='700 40px '+F;const nw=ctx.measureText(name).width;
+      ctx.font='500 26px '+F;const tw=ctx.measureText(tag).width;
+      const w=Math.max(nw,tw)+56+(logo?ls+18:0),x=64-(1-e)*(w+100),y=H-hh-72;
+      ctx.globalAlpha=Math.min(1,e*1.4);
+      ctx.fillStyle='rgba(14,16,26,.9)';rr(x,y,w,hh,16);ctx.fill();
+      ctx.fillStyle=ac;rr(x,y,10,hh,5);ctx.fill();
+      let tx=x+30;
+      if(logo){ctx.save();ctx.beginPath();ctx.arc(x+30+ls/2,y+hh/2,ls/2,0,7);ctx.clip();
+        const m=Math.max(ls/logo.width,ls/logo.height);
+        ctx.drawImage(logo,x+30+ls/2-logo.width*m/2,y+hh/2-logo.height*m/2,logo.width*m,logo.height*m);ctx.restore();tx+=ls+18}
+      ctx.fillStyle='#fff';ctx.font='700 40px '+F;ctx.fillText(name,tx,tag?y+50:y+hh/2+14);
+      if(tag){ctx.fillStyle=ac;ctx.font='500 26px '+F;ctx.fillText(tag,tx,y+86)}
+    }
+  }
+  ctx.restore();
+}
+
+/* ---------- ফিল্টার ---------- */
+const FX={none:'none',gray:'grayscale(1)',sepia:'sepia(.9)',vintage:'sepia(.45) contrast(1.1) saturate(1.3) hue-rotate(-10deg)',cool:'saturate(1.15) hue-rotate(18deg) brightness(1.05)',warm:'sepia(.3) saturate(1.45) brightness(1.03)',vivid:'saturate(1.7) contrast(1.12)',cine:'contrast(1.25) saturate(.88) brightness(.95)',dream:'blur(1.2px) brightness(1.1) saturate(1.25)',bw:'grayscale(1) contrast(1.45)'};
+function withFx(fn){ctx.filter=FX[$('fx').value]||'none';fn();ctx.filter='none';drawOverlay()}
+const _compose=compose;compose=(i,p,tp)=>withFx(()=>_compose(i,p,tp));
+
+/* ---------- ব্যাকগ্রাউন্ড মিউজিক (সব মোডে মিক্স হয়) ---------- */
+let bgmBuf=null,bgmGain=null,ctxs=[];
+$('bgm').onchange=async e=>{const f=e.target.files[0];bgmBuf=null;if(!f)return;const a=new AudioContext();try{bgmBuf=await a.decodeAudioData(await f.arrayBuffer())}catch(x){alert('মিউজিক ফাইল পড়া যায়নি')}a.close()};
+$('bvol').oninput=()=>{$('bvolT').textContent=$('bvol').value+'%';if(bgmGain)bgmGain.gain.value=$('bvol').value/100};
+$('vvol').oninput=()=>$('vvolT').textContent=$('vvol').value+'%';
+const _cs=cv.captureStream.bind(cv);
+cv.captureStream=fps=>{
+  const s=_cs(fps);ovStart=performance.now();
+  if(!bgmBuf)return s;
+  const a=new AudioContext(),mix=a.createMediaStreamDestination();a.resume();ctxs.push(a);
+  const src=a.createBufferSource();src.buffer=bgmBuf;src.loop=true;
+  bgmGain=a.createGain();bgmGain.gain.value=$('bvol').value/100;src.connect(bgmGain);bgmGain.connect(mix);src.start();
+  const add=MediaStream.prototype.addTrack.bind(s);
+  s.addTrack=t=>t.kind==='audio'?a.createMediaStreamSource(new MediaStream([t])).connect(mix):add(t);
+  add(mix.stream.getAudioTracks()[0]);return s;
+};
+$('prev').addEventListener('click',()=>ovStart=performance.now(),true);
+/* লোয়ার থার্ডের সময় গোনা শুরু হবে ঠিক রেকর্ডিং শুরুর মুহূর্ত থেকে (মাইকের অনুমতি/কাউন্টডাউনের সময় নয়) */
+const _recStart=MediaRecorder.prototype.start;
+MediaRecorder.prototype.start=function(...a){ovStart=performance.now();return _recStart.apply(this,a)};
+
+/* ---------- Gemini AI ভয়েস ---------- */
+const gmsg=(t,c='')=>{$('gMsg').textContent=t;$('gMsg').className='msg '+c};
+function wav(pcm,rate){const b=new ArrayBuffer(44+pcm.length*2),v=new DataView(b),S=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  S(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);S(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);S(36,'data');v.setUint32(40,pcm.length*2,true);
+  pcm.forEach((x,i)=>v.setInt16(44+i*2,x,true));return new Blob([b],{type:'audio/wav'})}
+function chunks(t,max=900){const ps=t.match(/[^.!?\u0964\n]+[.!?\u0964\n]*/g)||[t],o=[];let c='';for(const s of ps){if((c+s).length>max&&c){o.push(c);c=s}else c+=s}if(c.trim())o.push(c);return o}
+$('gFromSegs').onclick=()=>{const t=[...document.querySelectorAll('#segs textarea')].map(x=>x.value.trim()).filter(Boolean).join('\n');if(t){$('gText').value=t;gmsg('অটো মোডের টেক্সট নেওয়া হয়েছে','ok')}else gmsg('আগে অডিও বিশ্লেষণ করুন','err')};
+$('gGen').onclick=async()=>{
+  const key=$('gKey').value.trim(),txt=$('gText').value.trim(),style=$('gStyle').value.trim();
+  if(!key||!txt)return gmsg('API key ও স্ক্রিপ্ট দিন','err');
+  $('gGen').disabled=true;
+  try{
+    const parts=chunks(txt),all=[];
+    for(let i=0;i<parts.length;i++){
+      gmsg('ভয়েস তৈরি হচ্ছে '+(i+1)+'/'+parts.length+'…');
+      const body=JSON.stringify({contents:[{parts:[{text:(style?style+': ':'')+parts[i]}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:$('gVoice').value}}}}});
+      let r,j,inl;
+      /* ফ্রি টিয়ারে প্রতি মিনিটের সীমা (429) বা সার্ভারের ব্যস্ততা (5xx) এলে নিজে থেকে অপেক্ষা করে আবার চেষ্টা */
+      for(let a=0;a<4;a++){
+        r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+$('gModel').value+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body});
+        j=await r.json().catch(()=>({}));
+        const c=j.candidates&&j.candidates[0],p=c&&c.content&&c.content.parts&&c.content.parts[0];inl=p&&p.inlineData;
+        if(r.ok&&inl&&inl.data)break;
+        if(r.status!==429&&r.status<500&&!r.ok)break;
+        if(a<3){gmsg('সীমা বা ব্যস্ত সার্ভার: '+(a+1)+'/3 বার আবার চেষ্টা হচ্ছে… (অংশ '+(i+1)+'/'+parts.length+')');await sleep(5000*(a+1))}
+      }
+      if(!r.ok)throw new Error((j.error&&j.error.message)||'HTTP '+r.status);
+      if(!inl||!inl.data)throw new Error('Gemini থেকে অডিও আসেনি, স্ক্রিপ্ট একটু বদলে আবার চেষ্টা করুন');
+      const bin=atob(inl.data),u=new Uint8Array(bin.length);
+      for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);all.push(new Int16Array(u.buffer,0,u.length>>1));
+    }
+    const pcm=new Int16Array(all.reduce((a,b)=>a+b.length,0));let o=0;all.forEach(a=>{pcm.set(a,o);o+=a.length});
+    const blob=wav(pcm,24000),dt=new DataTransfer();dt.items.add(new File([blob],'gemini-voice.wav',{type:'audio/wav'}));
+    $('audio').files=dt.files;$('vmode').value='file';$('vmode').dispatchEvent(new Event('change'));
+    $('gPrev').src=URL.createObjectURL(blob);$('gPrev').style.display='block';
+    gmsg('✅ ভয়েস তৈরি হয়েছে এবং “অডিও ফাইল” মোডে সেট হয়েছে। এখন ভিডিও তৈরি করুন।','ok');
+  }catch(e){gmsg('ত্রুটি: '+(e.message||e),'err')}
+  $('gGen').disabled=false;
+};
+
+/* ---------- ক্লিপ কাট মোড ---------- */
+let clips=[];
+const cnt=()=>$('cCnt').textContent=clips.filter(c=>c.on).length+' / '+clips.length+' ক্লিপ নির্বাচিত';
+const cmsg=t=>{$('cp').style.display='block';$('cpt').textContent=t;$('cpp').textContent=''};
+function buildClips(){
+  const f=$('cvid').files[0];if(!f)return;
+  const v=document.createElement('video');v.preload='metadata';v.src=URL.createObjectURL(f);
+  v.onerror=()=>{URL.revokeObjectURL(v.src);$('cCnt').textContent='ভিডিওটি পড়া যায়নি, অন্য ফরম্যাট (MP4/WebM) চেষ্টা করুন'};
+  v.onloadedmetadata=()=>{
+    const L=parseFloat($('clen').value)||3,d=v.duration;clips=[];
+    for(let s=0;s<d-.2;s+=L)clips.push({s,e:Math.min(s+L,d),on:true});
+    URL.revokeObjectURL(v.src);$('cList').innerHTML='';
+    clips.forEach((c,i)=>{const l=document.createElement('label'),cb=document.createElement('input');l.className='clip';cb.type='checkbox';cb.checked=true;cb.onchange=()=>{c.on=cb.checked;cnt()};
+      l.append(cb,' #'+(i+1)+'  '+fmt(c.s)+'–'+fmt(c.e));$('cList').appendChild(l)});cnt();
+  };
+}
+let bTimer;
+$('cvid').onchange=buildClips;$('clen').oninput=()=>{clearTimeout(bTimer);bTimer=setTimeout(buildClips,300)};
+document.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{$('clen').value=b.dataset.len;buildClips()});
+function tr(k,e,A,B){
+  if(k==='fade'){A();ctx.globalAlpha=e;B();ctx.globalAlpha=1}
+  else if(k==='sl'||k==='sr'){const d=k==='sl'?-1:1;ctx.save();ctx.translate(d*W*e,0);A();ctx.restore();ctx.save();ctx.translate(-d*W*(1-e),0);B();ctx.restore()}
+  else if(k==='su'){ctx.save();ctx.translate(0,-H*e);A();ctx.restore();ctx.save();ctx.translate(0,H*(1-e));B();ctx.restore()}
+  else if(k==='zoom'){A();ctx.globalAlpha=e;ctx.save();ctx.translate(W/2,H/2);const z=1.4-.4*e;ctx.scale(z,z);ctx.translate(-W/2,-H/2);B();ctx.restore();ctx.globalAlpha=1}
+  else{A();ctx.save();ctx.beginPath();ctx.rect(0,0,W*e,H);ctx.clip();B();ctx.restore()}
+}
+$('cRender').onclick=async()=>{
+  const f=$('cvid').files[0];let sel=clips.filter(c=>c.on);
+  if(!f||!sel.length){cmsg('❌ আগে ভিডিও বেছে অন্তত একটি ক্লিপ নির্বাচন করুন');return}
+  if($('cShuf').checked)sel=[...sel].sort(()=>Math.random()-.5);
+  $('cRender').disabled=true;$('result').innerHTML='';$('cp').style.display='block';
+  try{
+    const v=document.createElement('video');v.src=URL.createObjectURL(f);v.playsInline=true;v.preload='auto';
+    await new Promise(ok=>v.onloadedmetadata=ok);
+    const stream=cv.captureStream(30),a=new AudioContext();a.resume();ctxs.push(a);
+    const vs=a.createMediaElementSource(v),vg=a.createGain(),vd=a.createMediaStreamDestination();
+    vg.gain.value=$('vvol').value/100;vs.connect(vg);vg.connect(vd);
+    let vo=null;const af=$('audio').files[0];
+    if($('vmode').value==='file'&&af){vo=a.createBufferSource();vo.buffer=await a.decodeAudioData(await af.arrayBuffer());vo.connect(vd)}
+    stream.addTrack(vd.stream.getAudioTracks()[0]);
+    const mime=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+    const rec=new MediaRecorder(stream,mime?{mimeType:mime}:{}),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+    const done=new Promise(r=>rec.onstop=r);
+    const sc=document.createElement('canvas');sc.width=W;sc.height=H;const sx=sc.getContext('2d');
+    const fit=(c)=>{const s=Math.min(W/v.videoWidth,H/v.videoHeight);c.drawImage(v,(W-v.videoWidth*s)/2,(H-v.videoHeight*s)/2,v.videoWidth*s,v.videoHeight*s)};
+    const dv=()=>fit(ctx),snap=()=>ctx.drawImage(sc,0,0);
+    rec.start(500);if(vo)vo.start();
+    for(let k=0;k<sel.length;k++){
+      const c=sel[k];await seekTo(v,c.s);await v.play();
+      const t0=performance.now(),dur=(c.e-c.s)*1000,tw=k?Math.min(trMs(),dur*.4):0,kt=pick(TRS,k,$('trans').value);
+      await new Promise(res=>(function lp(){
+        const el=performance.now()-t0;
+        withFx(()=>{ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);tw>0&&el<tw?tr(kt,ease(el/tw),snap,dv):dv()});
+        const pct=Math.round((k+Math.min(1,el/dur))/sel.length*100);
+        $('cpt').textContent='ক্লিপ '+(k+1)+'/'+sel.length+' রেন্ডার হচ্ছে (ট্যাব খোলা রাখুন)';$('cpb').style.width=pct+'%';$('cpp').textContent=pct+'%';
+        if(el>=dur||v.ended)return res();requestAnimationFrame(lp);
+      })());
+      v.pause();sx.fillStyle='#000';sx.fillRect(0,0,W,H);fit(sx);
+    }
+    await sleep(300);rec.stop();await done;
+    const ext=mime.includes('mp4')?'mp4':'webm',url=URL.createObjectURL(new Blob(ch,{type:mime||'video/webm'}));
+    $('result').innerHTML='<video controls src="'+url+'"></video>';
+    $('cpt').textContent='✅ ক্লিপ কাট ভিডিও তৈরি হয়েছে (ওপরে প্রিভিউ ও নিচে হিস্টরিতে আছে)';msg('হিস্টরিতে সেভ হয়েছে।','ok');
+    $('result').scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(e){cmsg('❌ ত্রুটি: '+(e.message||e));msg('ত্রুটি: '+(e.message||e),'err')}
+  $('cRender').disabled=false;
+};
+
+/* ---------- রেন্ডার শেষে অটো-সেভ, অটো-ডাউনলোড ও হিস্টরি ---------- */
+const dbp=new Promise((ok,er)=>{const q=indexedDB.open('videoStudioPro',1);q.onupgradeneeded=()=>q.result.createObjectStore('v',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>ok(q.result);q.onerror=()=>er(q.error)});
+const tx=async(m,f)=>{const d=await dbp;return new Promise((ok,er)=>{const t=d.transaction('v',m),r=f(t.objectStore('v'));t.oncomplete=()=>ok(r.result);t.onerror=()=>er(t.error)})};
+const dbPut=r=>tx('readwrite',s=>s.add(r)),dbAll=()=>tx('readonly',s=>s.getAll()),dbDel=id=>tx('readwrite',s=>s.delete(id)),dbClr=()=>tx('readwrite',s=>s.clear());
+const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove()};
+let urls=[];
+async function refresh(){
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const all=(await dbAll()).sort((a,b)=>b.ts-a.ts),box=$('hist');box.innerHTML='';
+  if(!all.length){box.innerHTML='<p class="hint">এখনো কোনো ভিডিও নেই। তৈরি করা ভিডিও এখানে নিজে থেকে সেভ হবে।</p>';return}
+  all.forEach(r=>{const u=URL.createObjectURL(r.blob),d=document.createElement('div');urls.push(u);d.className='hitem';
+    d.innerHTML='<video controls preload="metadata"></video><div class="hm"><b></b><small></small><div class="hb"><button type="button" class="ghost dl">⬇️ ডাউনলোড</button><button type="button" class="ghost del">🗑 মুছুন</button></div></div>';
+    d.querySelector('video').src=u;d.querySelector('b').textContent=r.name;
+    d.querySelector('small').textContent=new Date(r.ts).toLocaleString()+' • '+(r.size/1048576).toFixed(1)+' MB';
+    d.querySelector('.dl').onclick=()=>dl(r.blob,r.name);d.querySelector('.del').onclick=async()=>{await dbDel(r.id);refresh()};box.appendChild(d)});
+}
+$('histClear').onclick=async()=>{if(confirm('হিস্টরির সব ভিডিও মুছে ফেলবেন?')){await dbClr();refresh()}};
+new MutationObserver(async()=>{
+  const v=$('result').querySelector('video');if(!v||v.dataset.saved)return;v.dataset.saved=1;
+  const b=await (await fetch(v.src)).blob(),n='video-'+stamp()+'.'+(b.type.includes('mp4')?'mp4':'webm');
+  ctxs.splice(0).forEach(c=>c.close&&c.close());
+  await dbPut({name:n,blob:b,size:b.size,ts:Date.now()});refresh();
+  $('result').insertAdjacentHTML('beforeend','<button type="button" class="btn" id="dlNow">⬇️ আবার ডাউনলোড করুন</button>');$('dlNow').onclick=()=>dl(b,n);
+  if($('autoDL').checked)dl(b,n);
+}).observe($('result'),{childList:true,subtree:true});
+refresh();
+})();
+</script>
+</body></html>
