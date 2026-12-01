@@ -1,0 +1,21 @@
+# Video Studio Pro: GitHub Pages কনফিগ
+# সাইটটি একটিমাত্র স্ট্যাটিক index.html, তাই কোনো থিম বা প্লাগইন লাগে না।
+# index.html-এ YAML ফ্রন্ট-ম্যাটার নেই, তাই Jekyll ফাইলটিকে হুবহু যেমন আছে তেমনই সার্ভ করে।
+
+title: Video Studio Pro
+description: ভিডিও থেকে স্লাইডশো, অটো ক্লিপ কাট, AI ভয়েস ওভার ও চ্যানেল ব্র্যান্ডিং, সবই ব্রাউজারে
+lang: bn
+
+# নিজের GitHub অ্যাকাউন্ট অনুযায়ী নিচের দুটি লাইন চালু করতে পারেন (না করলেও সাইট চলবে):
+# url: "https://<username>.github.io"
+# baseurl: "/<repo-name>"      # root সাইট (<username>.github.io) হলে ফাঁকা রাখুন
+
+# এই ফাইলগুলো সাইটে আলাদা পেজ হিসেবে বিল্ড হবে না (রিপোজিটরিতে থাকবে)
+exclude:
+  - README.md
+  - LICENSE
+  - .gitignore
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
