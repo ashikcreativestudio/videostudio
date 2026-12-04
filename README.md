@@ -1,113 +1,18 @@
-# 🎞️ Video Studio Pro
+# Video Studio Pro (Android)
 
-ভিডিও থেকে স্লাইডশো, অটো ক্লিপ কাট, AI ভয়েস ওভার ও চ্যানেল ব্র্যান্ডিং: সবকিছু **ব্রাউজারেই**। কোনো সার্ভার, ইনস্টলেশন বা সাইন-আপ লাগে না। পুরো সাইট একটিমাত্র `index.html` ফাইলে আছে।
+Native Android application built with **Kotlin**, **Jetpack Compose**, **Material 3**, **Firebase AI Logic**, **Room**, and **MediaCodec / MediaMuxer**.
 
-## ✨ ফিচার
+## Features
 
-**১. ভিডিও থেকে ফ্রেম ও স্লাইডশো**
-- ভিডিও বেছে নিন বা ড্রপ করুন, প্রতি কত সেকেন্ডে ১টি ফ্রেম নেবেন তা ঠিক করুন (সর্বোচ্চ ৩০০ ফ্রেম)।
-- থাম্বনেইলের ✕ চাপলে অপ্রয়োজনীয় ফ্রেম বাদ যায়, নম্বর নিজে থেকে ঠিক হয়ে যায়।
-- প্রতি স্লাইডের সময় নিজে ঠিক করা যায়।
-
-**২. ভয়েস ওভার (৪টি মোড)**
-
-| মোড | কী করে |
-|---|---|
-| ভয়েস ছাড়া | শুধু ছবি ও মিউজিক |
-| অডিও ফাইল আপলোড | অডিওর দৈর্ঘ্য অনুযায়ী স্লাইডের সময় নিজে ঠিক হয় |
-| 🤖 অটো | ভিডিওর কথা শনাক্ত (Whisper) → অনুবাদ → আপনার ডিভাইসের ভয়েসে বলা |
-| মাইক্রোফোন | ৩ সেকেন্ড কাউন্টডাউনের পর লাইভ রেকর্ড |
-
-- অটো মোডে ১৬টি ভাষায় অনুবাদ করা যায়: বাংলা, English, हिन्दी, اردو, العربية, Español, Français, Deutsch, Português, Italiano, Русский, Türkçe, Indonesia, 日本語, 한국어, 中文। চাইলে মূল ভাষাতেও রাখা যায়।
-- রেন্ডারের আগে প্রতি স্লাইডের টেক্সট নিজে এডিট করা যায়।
-- Whisper মডেল: Tiny (~40MB), Base (~80MB), Small (~250MB)।
-
-**৩. ✨ Gemini AI ভয়েস (স্ক্রিপ্ট থেকে)**
-- নিজের Google AI Studio API key দিয়ে বাংলা, English বা যেকোনো ভাষার স্ক্রিপ্ট থেকে ভয়েস তৈরি।
-- মডেল: Gemini 2.5 Flash TTS / Pro TTS। ভয়েস: Kore, Puck, Charon, Fenrir, Aoede, Zephyr, Leda, Orus।
-- স্টাইল নির্দেশ দেওয়া যায়, যেমন `Say calmly and clearly`।
-- ফ্রি টিয়ারের সীমা পেরোলে টুলটি নিজে থেকে অপেক্ষা করে আবার চেষ্টা করে।
-
-**৪. ট্রানজিশন, অ্যানিমেশন ও ফিল্টার**
-- ট্রানজিশন: ফেড, স্লাইড বামে/ডানে/উপরে, জুম ইন, ওয়াইপ বা অটো মিক্স।
-- ছবির অ্যানিমেশন: ধীরে জুম ইন/আউট, চার দিকে প্যান, স্থির ছবি বা অটো মিক্স।
-- ফিল্টার: ব্ল্যাক অ্যান্ড হোয়াইট, হাই-কন্ট্রাস্ট B&W, সেপিয়া, ভিন্টেজ, কুল ব্লু, ওয়ার্ম, ভিভিড, সিনেমাটিক, ড্রিমি।
-- রেকর্ড ছাড়াই "অ্যানিমেশন প্রিভিউ" দেখা যায়।
-
-**৫. 🏷 চ্যানেল ব্র্যান্ডিং**
-- চ্যানেলের নাম, ট্যাগলাইন, লোগো ও থিম রং দিয়ে লোয়ার থার্ড।
-- কত সেকেন্ড পরে আসবে ও কতক্ষণ দেখাবে তা ঠিক করা যায় (০ = সবসময়)।
-- কোণায় স্থায়ী লোগো ওয়াটারমার্ক রাখার অপশন।
-
-**৬. 🎵 ব্যাকগ্রাউন্ড মিউজিক**
-- সব মোডে ভয়েসের সাথে মিক্স হয়, ভলিউম স্লাইডারে ঠিক করা যায়।
-
-**৭. ✂️ অটো ক্লিপ কাট**
-- প্রতি ৩ সেকেন্ড, ৫ সেকেন্ড বা নিজের পছন্দের সময় পরপর ভিডিও কেটে ক্লিপ তৈরি।
-- অপ্রয়োজনীয় ক্লিপের টিক তুলে দিলে বাদ যায়, ক্রম এলোমেলোও করা যায়।
-- ট্রানজিশন, ফিল্টার, মিউজিক ও লোয়ার থার্ড ওপরের সেটিং অনুযায়ী যুক্ত হয়।
-
-**৮. 🗂 হিস্টরি**
-- তৈরি প্রতিটি ভিডিও নিজে থেকে সেভ হয়, পরে প্রিভিউ, ডাউনলোড বা মোছা যায়।
-- রেন্ডার শেষে অটো ডাউনলোডের অপশন আছে (ডিফল্টে চালু)।
-
-## 🚀 ব্যবহার করবেন যেভাবে
-
-1. **ফ্রেম:** ভিডিও দিন → ফ্রেমের ব্যবধান ঠিক করুন → **ফ্রেম বের করুন**।
-2. **ভয়েস:** পছন্দের ভয়েস মোড বেছে নিন (অটো মোডে "অডিও বিশ্লেষণ ও অনুবাদ করুন" চেপে টেক্সট দেখে নিন)।
-3. **সেটিং:** ট্রানজিশন, অ্যানিমেশন, ফিল্টার, মিউজিক ও ব্র্যান্ডিং ঠিক করুন।
-4. **তৈরি:** **স্লাইডশো ভিডিও তৈরি করুন** চাপুন, শেষে প্রিভিউ দেখে ডাউনলোড করুন।
-
-> ⚠️ ভিডিও তৈরির সময় **ট্যাব খোলা রাখুন**। রেন্ডার রিয়েল-টাইমে হয়, তাই যত সেকেন্ডের ভিডিও, তৈরি হতেও প্রায় তত সময় লাগে।
-
-## 🌐 GitHub Pages-এ ফ্রি হোস্টিং
-
-1. GitHub-এ নতুন repository বানান।
-2. `index.html` ফাইলটি repository-র **রুটে** আপলোড করুন (নাম অবশ্যই `index.html`)।
-3. **Settings → Pages → Branch: `main` / `(root)` → Save**।
-4. কিছুক্ষণ পর `https://<username>.github.io/<repo>/` লিংকে সাইট চালু হবে।
-
-কম্পিউটারে পরীক্ষা করতে ফাইলটির ফোল্ডারে টার্মিনাল খুলে চালান:
-
-```bash
-python -m http.server 8000
-```
-
-তারপর ব্রাউজারে `http://localhost:8000` খুলুন।
-
-## 🔒 প্রাইভেসি
-
-- আপনার ভিডিও, ছবি ও অডিও **কোথাও আপলোড হয় না**, সব প্রসেসিং ব্রাউজারেই হয়।
-- Gemini API key, চ্যানেলের সেটিং ও লোগো শুধু আপনার ব্রাউজারের `localStorage`-এ থাকে।
-- হিস্টরির ভিডিও ব্রাউজারের IndexedDB-তে সেভ হয়। ব্রাউজারের ডেটা মুছলে হিস্টরিও যাবে।
-- কিছু ফিচার নিচের বাইরের সার্ভিস ব্যবহার করে, শুধু তখনই ইন্টারনেট লাগে:
-
-| ফিচার | সার্ভিস | কী যায় |
-|---|---|---|
-| অটো ভয়েস: স্পিচ রিকগনিশন | jsDelivr ও Hugging Face (মডেল ডাউনলোড, প্রথমবার) | কিছুই যায় না, শুধু মডেল নামে |
-| অটো ভয়েস: অনুবাদ | MyMemory (ফ্রি, দৈনিক সীমা আছে) | শনাক্ত করা টেক্সট |
-| Gemini AI ভয়েস | Google Generative Language API | আপনার স্ক্রিপ্ট ও API key |
-
-## ⚙️ প্রযুক্তিগত নোট ও সীমা
-
-- সেরা ফলাফলের জন্য **Chrome বা Edge (ডেস্কটপ)** ব্যবহার করুন।
-- আউটপুট ফরম্যাট ব্রাউজারের ওপর নির্ভর করে: MP4 সাপোর্ট করলে MP4, না হলে WebM।
-- ভিডিওর রেজোলিউশন ১২৮০×৭২০। ফ্রেম এই মাপে সংরক্ষিত হয়, তাই বড় (HD/4K) ভিডিওতেও মেমরি কম লাগে।
-- অটো ভয়েস মোডে রেকর্ডিংয়ের সময় ব্রাউজার "এই ট্যাব শেয়ার" চাইবে, তখন **Share tab audio** অন রাখতে হবে।
-- ভাষা অনুযায়ী ভয়েস আপনার ডিভাইসে ইনস্টল করা থাকতে হবে। না থাকলে ডিভাইসের Text-to-speech সেটিংসে ভাষাটি যোগ করুন।
-- ফিল্টার Chrome, Edge ও Firefox-এ কাজ করে।
-
-## 🛠️ সমস্যা হলে
-
-| সমস্যা | সমাধান |
-|---|---|
-| মাইক কাজ করছে না | ব্রাউজারের সাইট সেটিংসে মাইকের অনুমতি দিন, সাইটটি HTTPS বা localhost-এ খুলুন |
-| অটো মোডে "ট্যাব অডিও শেয়ার হয়নি" | আবার চাপুন এবং **Share tab audio** টিক দিন |
-| অডিও বিশ্লেষণ ব্যর্থ | ইন্টারনেট ও অ্যাড-ব্লকার দেখুন, ছোট মডেল (Tiny/Base) চেষ্টা করুন |
-| Gemini-তে ত্রুটি | API key ঠিক আছে কিনা দেখুন, ফ্রি টিয়ারের সীমা পেরোলে একটু পরে চেষ্টা করুন |
-| ভিডিও পড়া যাচ্ছে না | MP4 বা WebM ফরম্যাটে চেষ্টা করুন |
-| রেন্ডার মাঝপথে থেমে গেছে | ট্যাব খোলা ও সামনে রাখুন, অন্য ট্যাবে গেলে রেকর্ডিং থামতে পারে |
-
----
-
-**Video Studio Pro**: সব প্রসেসিং আপনার ব্রাউজারে হয়।
+- **Home & Live Notices**: Breaking-news marquee ticker from bundled notice files (`বিজ্ঞপ্তি.txt`, `বিজ্ঞপ্তি-2.txt`), animated motion hero banner, image slider (`Slider_01.png`–`Slider_03.png`), quick stats, and studio shortcuts.
+- **Slideshow Studio**: Extract up to 300 frames from any device video via Android Photo Picker, remove/renumber frames, choose aspect ratio (`16:9`, `9:16`, `1:1`, `4:5`), transitions, Ken Burns animations, live canvas preview, thumbnail JPEG & `.srt` subtitle export, and native MP4 rendering.
+- **Voice-Over Modes**:
+  - **No voice** (visuals + background music)
+  - **Audio file** (auto-adjusts slide timing)
+  - **Auto AI voice-over** (extracts video audio, transcribes & translates into 16+ languages via Firebase AI Logic `gemini-4-hydrogen` / `gemini-3.5-flash-lite`, editable per-slide scripts, synthesized with Android `TextToSpeech`)
+  - **Live Microphone** (runtime `RECORD_AUDIO` permission with 3-second countdown)
+- **Gemini AI Voice-Over**: Generate studio voice-overs directly from scripts using `gemini-3.1-flash-tts-preview` via Firebase AI Logic & App Check (no API key needed).
+- **Auto Clip Cut**: Split videos into custom-length clips, toggle/shuffle clips, and render with transitions, filters, branding, and mixed audio.
+- **Channel Branding & Effects**: Lower-third overlay (channel name, tagline, logo, theme color, delay/duration), corner watermark, 10 color filters, and background music mixing.
+- **SEO & Growth Tools**: Bilingual (`বাংলা` / `English`) Title Analyzer, Tags & Hashtags generator, Description template, Subscriber Goal & Earnings estimators, Video Idea generator, and persisted Channel Checklist.
+- **Local History**: Rendered MP4 videos saved locally with Room + search, inline playback, Movies gallery export, and `FileProvider` sharing.
